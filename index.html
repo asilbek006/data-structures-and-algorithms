@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Algorithms & Linked Lists</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="progress-bar" id="progressBar"></div>
+<div class="slide-counter" id="slideCounter">1 / 22</div>
+
+<div class="slides-container" id="slidesContainer">
+
+  <!-- ══════════════════════════════════
+       SLIDE 1 — Title
+  ══════════════════════════════════ -->
+  <div class="slide" id="s0">
+    <div class="title-slide-content">
+      <div class="title-eyebrow">CS Fundamentals</div>
+      <h1 class="title-main">
+        Algorithms
+        <span class="title-accent">&amp; Linked Lists</span>
+      </h1>
+      <div class="title-divider"></div>
+      <div class="title-sub-line">Searching · Sorting · Linked Lists</div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════
+       SLIDE 2 — Why Learn?
+       ✏ EDIT: .why-text strong va p ichidagi matnlar
+  ══════════════════════════════════ -->
+  <div class="slide" id="s1">
+    <div class="slide-inner">
+      <div class="slide-tag">Kirish</div>
+      <h2 class="slide-heading">Why Learn Algorithms?</h2>
+      <div class="why-cards">
+        <div class="why-card">
+          <div class="why-num">01</div>
+          <div class="why-text">
+            <strong>Algoritmni tushunmasdan uni ishlatib bo'lmaydi.</strong>
+            <p>Python'da <code>list.sort()</code> yoki <code>in</code> operatorini ishlatasiz — lekin ular ichida nima sodir bo'lishini bilmasangiz, katta ma'lumotlarda nima uchun dasturingiz sekinlashini tushunolmaysiz.</p>
+          </div>
+        </div>
+        <div class="why-card">
+          <div class="why-num">02</div>
+          <div class="why-text">
+            <strong>Intervyularda albatta so'rashadi.</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════
+       SLIDE 3 — Linear Search: Explanation
+       ✏ EDIT: .explanation-box ichidagi <p> matnlar
+  ══════════════════════════════════ -->
+  <div class="slide" id="s2">
+    <div class="slide-inner">
+      <div class="slide-tag">Searching #1</div>
+      <h2 class="slide-heading">Linear Search</h2>
+      <div class="explanation-box">
+        <p>Massivning <strong>har bir elementini</strong> boshidan oxirigacha ketma-ket tekshiramiz. Birinchi mos kelganda — indeksini qaytaramiz. Oxirigacha topilmasa — <em>-1</em> qaytaramiz.</p>
+      </div>
+      <div class="complexity-row">
+        <div class="complexity-card red">  <span class="cx-label">Worst case</span><span class="cx-val">O(n)</span></div>
+        <div class="complexity-card yellow"><span class="cx-label">Best case</span> <span class="cx-val">O(1)</span></div>
+      </div>
+      <div class="note-line">⚠ Saralanmagan massivda ham ishlaydi</div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════
+       SLIDE 4 — Linear Search: Visual + Code
+  ══════════════════════════════════ -->
+  <div class="slide" id="s3">
+    <div class="slide-inner two-col">
+      <div class="col-left">
+        <div class="slide-tag">Searching #1</div>
+        <h2 class="slide-heading small">Linear Search</h2>
+        <div class="anim-label" id="linLabel">▶ Start tugmasini bosing</div>
+        <div class="array-viz" id="linArray"></div>
+        <div class="controls">
+          <button class="btn-primary"   id="linStart">▶ Start</button>
+          <button class="btn-secondary" id="linReset">↺ Reset</button>
+          <label class="speed-wrap">Speed <input type="range" id="linSpeed" min="300" max="1600" value="800" step="100"/></label>
+        </div>
+      </div>
+      <div class="col-right">
+        <div class="code-wrap">
+          <div class="code-header"><span>python</span><button class="copy-btn" data-target="code-lin">Copy</button></div>
+          <pre id="code-lin"><span class="kw">def</span> <span class="fn">linear_search</span>(arr, target):
+    <span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(<span class="fn">len</span>(arr)):
+        <span class="kw">if</span> arr[i] == target:
+            <span class="kw">return</span> i    <span class="cm"># topildi</span>
+    <span class="kw">return</span> -<span class="num">1</span>        <span class="cm"># topilmadi</span>
+
+<span class="cm"># Misol:</span>
+arr = [<span class="num">3</span>, <span class="num">7</span>, <span class="num">12</span>, <span class="num">25</span>, <span class="num">41</span>, <span class="num">58</span>]
+<span class="fn">print</span>(linear_search(arr, <span class="num">25</span>))  <span class="cm"># → 3</span></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════
+       SLIDE 5 — Binary Search: Explanation
+       ✏ EDIT: .explanation-box <p> matnlar
+  ══════════════════════════════════ -->
+  <div class="slide" id="s4">
+    <div class="slide-inner">
+      <div class="slide-tag">Searching #2</div>
+      <h2 class="slide-heading">Binary Search</h2>
+      <div class="explanation-box highlight">
+        <p>⚠ <strong>Muhim shart:</strong> Binary Search faqat <strong>saralangan massivda</strong> ishlaydi!</p>
+      </div>
+      <div class="explanation-box">
+        <p>O'rta elementni (mid) topamiz va maqsad bilan taqqoslaymiz. Maqsad katta bo'lsa — <em>chap yarmini yo'q qilamiz</em>. Kichik bo'lsa — <em>o'ng yarmini</em>. Har qadamda massivning yarmi kesib tashlanadi.</p>
+        <p><strong>1 million</strong> elementda maksimal <strong>20 qadam</strong>. Linear searchda 1 million qadam bo'lar edi.</p>
+      </div>
+      <div class="complexity-row">
+        <div class="complexity-card green"> <span class="cx-label">Worst case</span>     <span class="cx-val">O(log n)</span></div>
+        <div class="complexity-card yellow"><span class="cx-label">1 mln elementda</span><span class="cx-val">20 qadam</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════
+       SLIDE 6 — Binary Search: Visual + Code
+  ══════════════════════════════════ -->
+  <div class="slide" id="s5">
+    <div class="slide-inner two-col">
+      <div class="col-left">
+        <div class="slide-tag">Searching #2</div>
+        <h2 class="slide-heading small">Binary Search</h2>
+        <div class="anim-label" id="binLabel">▶ Start tugmasini bosing</div>
+        <div class="array-viz" id="binArray"></div>
+        <div class="bin-legend">
+          <span class="leg lo-leg">lo</span>
+          <span class="leg mid-leg">mid</span>
+          <span class="leg hi-leg">hi</span>
+          <span class="leg out-leg">out</span>
+        </div>
+        <div class="controls">
+          <button class="btn-primary"   id="binStart">▶ Start</button>
+          <button class="btn-secondary" id="binReset">↺ Reset</button>
+          <label class="speed-wrap">Speed <input type="range" id="binSpeed" min="400" max="2000" value="1000" step="100"/></label>
+        </div>
+      </div>
+      <div class="col-right">
+        <div class="code-wrap">
+          <div class="code-header"><span>python</span><button class="copy-btn" data-target="code-bin">Copy</button></div>
+          <pre id="code-bin"><span class="kw">def</span> <span class="fn">binary_search</span>(arr, target):
+    lo, hi = <span class="num">0</span>, <span class="fn">len</span>(arr) - <span class="num">1</span>
+    <span class="kw">while</span> lo &lt;= hi:
+        mid = (lo + hi) // <span class="num">2</span>
+        <span class="kw">if</span>   arr[mid] == target: <span class="kw">return</span> mid
+        <span class="kw">elif</span> arr[mid] &lt;  target: lo = mid + <span class="num">1</span>
+        <span class="kw">else</span>:                    hi = mid - <span class="num">1</span>
+    <span class="kw">return</span> -<span class="num">1</span></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════
+       SLIDE 7 — Sorting intro
+  ══════════════════════════════════ -->
+  <div class="slide" id="s6">
+    <div class="slide-inner center">
+      <div class="slide-tag">Sorting</div>
+      <h2 class="slide-heading">
+        Saralash Algoritmlari
+        <span class="title-accent"> — Sorting</span>
+      </h2>
+<!--      <div class="explanation-box center-text" style="max-width:600px;margin-top:24px">-->
+<!--        <p>Qidiruv algoritmlarini o'rgandik. Endi <strong>saralash algoritmlarini</strong> o'rganishni boshlaymiz.</p>-->
+<!--        <p style="margin-top:10px">Har bir algoritmni <em>tushuntirish</em>, <em>vizual animatsiya</em> va <em>Python kodi</em> bilan ko'rib chiqamiz.</p>-->
+<!--      </div>-->
+      <div class="compare-row" style="margin-top:28px">
+        <div class="compare-box" style="border-color:var(--accent);background:rgba(99,102,241,0.08)">
+          <div class="cb-label" style="color:var(--accent)">Bubble Sort</div>
+        </div>
+        <div class="compare-box" style="border-color:var(--accent);background:rgba(99,102,241,0.08)">
+          <div class="cb-label" style="color:var(--accent)">Selection Sort</div>
+        </div>
+        <div class="compare-box" style="border-color:var(--accent);background:rgba(99,102,241,0.08)">
+          <div class="cb-label" style="color:var(--accent)">Insertion Sort</div>
+        </div>
+        <div class="compare-box" style="border-color:var(--c-sorted);background:rgba(74,222,128,0.08)">
+          <div class="cb-label" style="color:var(--c-sorted)">Merge Sort</div>
+        </div>
+        <div class="compare-box" style="border-color:var(--c-sorted);background:rgba(74,222,128,0.08)">
+          <div class="cb-label" style="color:var(--c-sorted)">Quick Sort</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════
+       SLIDE 8 — Bubble Sort: Explanation
+       ✏ EDIT: .explanation-box matn
+  ══════════════════════════════════ -->
+  <div class="slide" id="s7">
+    <div class="slide-inner">
+      <div class="slide-tag">Sorting #1</div>
+      <h2 class="slide-heading">Bubble Sort</h2>
+      <div class="explanation-box">
+        <p>Qo'shni ikki elementni taqqoslaymiz. Tartibsiz bo'lsa — almashtiramiz. Natijada <strong>eng katta element</strong> har bir to'liq o'tishda o'ngga "suzib" chiqadi.</p>
+      </div>
+      <div class="complexity-row">
+        <div class="complexity-card red">  <span class="cx-label">Worst / Average</span>        <span class="cx-val">O(n²)</span></div>
+        <div class="complexity-card green"><span class="cx-label">Best (allaqachon saralangan)</span><span class="cx-val">O(n)</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════
+       SLIDE 9 — Bubble Sort: Visual
+  ══════════════════════════════════ -->
+  <div class="slide" id="s8">
+    <div class="slide-inner two-col">
+      <div class="col-left">
+        <div class="slide-tag">Sorting #1</div>
+        <h2 class="slide-heading small">Bubble Sort</h2>
+        <div class="anim-label" id="bubbleLabel">▶ Start tugmasini bosing</div>
+        <div class="bars-viz" id="bubbleBars"></div>
+        <div class="bar-legend">
+          <span class="leg compare-leg">Taqqoslanmoqda</span>
+          <span class="leg swap-leg">Almashtirilmoqda</span>
+          <span class="leg sorted-leg">Saralandi</span>
+        </div>
+        <div class="controls">
+          <button class="btn-primary"   id="bubbleStart">▶ Start</button>
+          <button class="btn-secondary" id="bubbleReset">↺ Reset</button>
+          <label class="speed-wrap">Speed <input type="range" id="bubbleSpeed" min="100" max="1000" value="400" step="50"/></label>
+        </div>
+      </div>
+      <div class="col-right">
+        <div class="code-wrap">
+          <div class="code-header"><span>python</span><button class="copy-btn" data-target="code-bubble">Copy</button></div>
+          <pre id="code-bubble"><span class="kw">def</span> <span class="fn">bubble_sort</span>(arr):
+    n = <span class="fn">len</span>(arr)
+    <span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(n):
+        <span class="kw">for</span> j <span class="kw">in</span> <span class="fn">range</span>(<span class="num">0</span>, n - i - <span class="num">1</span>):
+            <span class="kw">if</span> arr[j] &gt; arr[j + <span class="num">1</span>]:
+                arr[j], arr[j+<span class="num">1</span>] = arr[j+<span class="num">1</span>], arr[j]
+    <span class="kw">return</span> arr</pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════
+       SLIDE 10 — Selection Sort: Explanation
+       ✏ EDIT: .explanation-box matn
+  ══════════════════════════════════ -->
+  <div class="slide" id="s9">
+    <div class="slide-inner">
+      <div class="slide-tag">Sorting #2</div>
+      <h2 class="slide-heading">Selection Sort</h2>
+      <div class="explanation-box">
+        <p>Har bir o'tishda saralanmagan qismning <strong>eng kichik elementini</strong> topamiz va uni saralanmagan qismning birinchi elementiga almashtiramiz. Chegara bir qadam o'ngga siljiydi va qaytariladi.</p>
+      </div>
+      <div class="complexity-row">
+        <div class="complexity-card red"> <span class="cx-label">Har doim</span>        <span class="cx-val">O(n²)</span></div>
+        <div class="complexity-card blue"><span class="cx-label">Almashtirish soni</span><span class="cx-val">O(n)</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════
+       SLIDE 11 — Selection Sort: Visual
+  ══════════════════════════════════ -->
+  <div class="slide" id="s10">
+    <div class="slide-inner two-col">
+      <div class="col-left">
+        <div class="slide-tag">Sorting #2</div>
+        <h2 class="slide-heading small">Selection Sort</h2>
+        <div class="anim-label" id="selLabel">▶ Start tugmasini bosing</div>
+        <div class="bars-viz" id="selBars"></div>
+        <div class="bar-legend">
+          <span class="leg compare-leg">Tekshirilmoqda</span>
+          <span class="leg min-leg">Minimum</span>
+          <span class="leg sorted-leg">Saralandi</span>
+        </div>
+        <div class="controls">
+          <button class="btn-primary"   id="selStart">▶ Start</button>
+          <button class="btn-secondary" id="selReset">↺ Reset</button>
+          <label class="speed-wrap">Speed <input type="range" id="selSpeed" min="100" max="1000" value="400" step="50"/></label>
+        </div>
+      </div>
+      <div class="col-right">
+        <div class="code-wrap">
+          <div class="code-header"><span>python</span><button class="copy-btn" data-target="code-sel">Copy</button></div>
+          <pre id="code-sel"><span class="kw">def</span> <span class="fn">selection_sort</span>(arr):
+    n = <span class="fn">len</span>(arr)
+    <span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(n):
+        min_idx = i
+        <span class="kw">for</span> j <span class="kw">in</span> <span class="fn">range</span>(i + <span class="num">1</span>, n):
+            <span class="kw">if</span> arr[j] &lt; arr[min_idx]:
+                min_idx = j
+        arr[i], arr[min_idx] = arr[min_idx], arr[i]
+    <span class="kw">return</span> arr</pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════
+       SLIDE 12 — Insertion Sort: Explanation
+       ✏ EDIT: .explanation-box matn
+  ══════════════════════════════════ -->
+  <div class="slide" id="s11">
+    <div class="slide-inner">
+      <div class="slide-tag">Sorting #3</div>
+      <h2 class="slide-heading">Insertion Sort</h2>
+      <div class="explanation-box">
+        <p>Qo'ldagi karta o'yiniga o'xshaydi. Har bir yangi elementni allaqachon saralangan qismga <strong>to'g'ri joyiga</strong> kiritamiz — o'zidan katta elementlarni o'ngga siljitib.</p>
+        <p>Deyarli saralangan ma'lumotlarda juda samarali — chunki ozgina siljitish kifoya.</p>
+      </div>
+      <div class="complexity-row">
+        <div class="complexity-card red">  <span class="cx-label">Worst</span>                <span class="cx-val">O(n²)</span></div>
+        <div class="complexity-card green"><span class="cx-label">Best (saralangan)</span><span class="cx-val">O(n)</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════
+       SLIDE 13 — Insertion Sort: Visual
+  ══════════════════════════════════ -->
+  <div class="slide" id="s12">
+    <div class="slide-inner two-col">
+      <div class="col-left">
+        <div class="slide-tag">Sorting #3</div>
+        <h2 class="slide-heading small">Insertion Sort</h2>
+        <div class="anim-label" id="insLabel">▶ Start tugmasini bosing</div>
+        <div class="bars-viz" id="insBars"></div>
+        <div class="bar-legend">
+          <span class="leg key-leg">Kalit</span>
+          <span class="leg compare-leg">Taqqoslanmoqda</span>
+          <span class="leg sorted-leg">Saralandi</span>
+        </div>
+        <div class="controls">
+          <button class="btn-primary"   id="insStart">▶ Start</button>
+          <button class="btn-secondary" id="insReset">↺ Reset</button>
+          <label class="speed-wrap">Speed <input type="range" id="insSpeed" min="100" max="1000" value="400" step="50"/></label>
+        </div>
+      </div>
+      <div class="col-right">
+        <div class="code-wrap">
+          <div class="code-header"><span>python</span><button class="copy-btn" data-target="code-ins">Copy</button></div>
+          <pre id="code-ins"><span class="kw">def</span> <span class="fn">insertion_sort</span>(arr):
+    <span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(<span class="num">1</span>, <span class="fn">len</span>(arr)):
+        key = arr[i]
+        j = i - <span class="num">1</span>
+        <span class="kw">while</span> j &gt;= <span class="num">0</span> <span class="kw">and</span> arr[j] &gt; key:
+            arr[j + <span class="num">1</span>] = arr[j]
+            j -= <span class="num">1</span>
+        arr[j + <span class="num">1</span>] = key
+    <span class="kw">return</span> arr</pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════
+       SLIDE 14 — Merge Sort: Diagram
+       ✏ EDIT: .explanation-box matn
+  ══════════════════════════════════ -->
+  <div class="slide" id="s13">
+    <div class="slide-inner">
+      <div class="slide-tag">Sorting #4</div>
+      <h2 class="slide-heading">Merge Sort</h2>
+      <div class="explanation-box">
+        <p>Massivni ikkiga bo'lamiz, har yarmi alohida saralanadi, so'ngra ikkala saralangan yarmi <strong>birlashtiriladi</strong>. Rekursiv ishlaydi.</p>
+      </div>
+      <div class="merge-diagram">
+        <div class="md-row"><div class="md-box">[64, 34, 25, 12]</div></div>
+        <div class="md-arrow">↙&nbsp;&nbsp;&nbsp;&nbsp;↘</div>
+        <div class="md-row"><div class="md-box">[64, 34]</div>&nbsp;&nbsp;<div class="md-box">[25, 12]</div></div>
+        <div class="md-arrow">↙↘&nbsp;&nbsp;&nbsp;&nbsp;↙↘</div>
+        <div class="md-row"><div class="md-box sm">[64]</div>&nbsp;<div class="md-box sm">[34]</div>&nbsp;&nbsp;<div class="md-box sm">[25]</div>&nbsp;<div class="md-box sm">[12]</div></div>
+        <div class="md-arrow">↘↙&nbsp;&nbsp;&nbsp;&nbsp;↘↙</div>
+        <div class="md-row"><div class="md-box merged">[34, 64]</div>&nbsp;&nbsp;<div class="md-box merged">[12, 25]</div></div>
+        <div class="md-arrow">↘&nbsp;&nbsp;&nbsp;&nbsp;↙</div>
+        <div class="md-row"><div class="md-box done">[12, 25, 34, 64] ✓</div></div>
+      </div>
+      <div class="complexity-row">
+        <div class="complexity-card green"><span class="cx-label">Har doim (best/avg/worst)</span><span class="cx-val">O(n log n)</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════
+       SLIDE 15 — Merge Sort: Code
+  ══════════════════════════════════ -->
+  <div class="slide" id="s14">
+    <div class="slide-inner center">
+      <div class="slide-tag">Sorting #4</div>
+      <h2 class="slide-heading">Merge Sort — Code</h2>
+      <div class="code-wrap wide">
+        <div class="code-header"><span>python</span><button class="copy-btn" data-target="code-merge">Copy</button></div>
+        <pre id="code-merge"><span class="kw">def</span> <span class="fn">merge_sort</span>(arr):
+    <span class="kw">if</span> <span class="fn">len</span>(arr) &lt;= <span class="num">1</span>: <span class="kw">return</span> arr
+    mid   = <span class="fn">len</span>(arr) // <span class="num">2</span>
+    left  = <span class="fn">merge_sort</span>(arr[:mid])
+    right = <span class="fn">merge_sort</span>(arr[mid:])
+    <span class="kw">return</span> <span class="fn">merge</span>(left, right)
+
+<span class="kw">def</span> <span class="fn">merge</span>(left, right):
+    result = []
+    i = j = <span class="num">0</span>
+    <span class="kw">while</span> i &lt; <span class="fn">len</span>(left) <span class="kw">and</span> j &lt; <span class="fn">len</span>(right):
+        <span class="kw">if</span> left[i] &lt;= right[j]:
+            result.append(left[i]); i += <span class="num">1</span>
+        <span class="kw">else</span>:
+            result.append(right[j]); j += <span class="num">1</span>
+    <span class="kw">return</span> result + left[i:] + right[j:]</pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════
+       SLIDE 16 — Quick Sort: Explanation
+       ✏ EDIT: .explanation-box matn
+  ══════════════════════════════════ -->
+  <div class="slide" id="s15">
+    <div class="slide-inner">
+      <div class="slide-tag">Sorting #5</div>
+      <h2 class="slide-heading">Quick Sort</h2>
+      <div class="explanation-box">
+        <p><strong>Tayanch element (pivot)</strong> tanlanadi. Pivotdan kichik barcha elementlar uning <em>chapiga</em>, katta elementlar <em>o'ngiga</em> suriladi. Pivot o'z to'g'ri joyiga tushadi. Keyin har ikki tomon uchun rekursiv takrorlanadi.</p>
+      </div>
+      <div class="pivot-demo">
+        <div class="pd-row">
+          <span class="pd-cell">[1]</span>
+          <span class="pd-cell">[3]</span>
+          <span class="pd-cell pivot">[5]</span>
+          <span class="pd-cell">[7]</span>
+          <span class="pd-cell">[9]</span>
+        </div>
+        <div class="pd-label">5 = pivot → 1, 3 chapda · 7, 9 o'ngda</div>
+      </div>
+      <div class="complexity-row">
+        <div class="complexity-card green"><span class="cx-label">Average</span>           <span class="cx-val">O(n log n)</span></div>
+        <div class="complexity-card red">  <span class="cx-label">Worst (sorted input)</span><span class="cx-val">O(n²)</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════
+       SLIDE 17 — Quick Sort: Visual
+  ══════════════════════════════════ -->
+  <div class="slide" id="s16">
+    <div class="slide-inner two-col">
+      <div class="col-left">
+        <div class="slide-tag">Sorting #5</div>
+        <h2 class="slide-heading small">Quick Sort</h2>
+        <div class="anim-label" id="quickLabel">▶ Start tugmasini bosing</div>
+        <div class="bars-viz" id="quickBars"></div>
+        <div class="bar-legend">
+          <span class="leg pivot-leg">Pivot</span>
+          <span class="leg compare-leg">Taqqoslanmoqda</span>
+          <span class="leg sorted-leg">Saralandi</span>
+        </div>
+        <div class="controls">
+          <button class="btn-primary"   id="quickStart">▶ Start</button>
+          <button class="btn-secondary" id="quickReset">↺ Reset</button>
+          <label class="speed-wrap">Speed <input type="range" id="quickSpeed" min="100" max="1000" value="400" step="50"/></label>
+        </div>
+      </div>
+      <div class="col-right">
+        <div class="code-wrap">
+          <div class="code-header"><span>python</span><button class="copy-btn" data-target="code-quick">Copy</button></div>
+          <pre id="code-quick"><span class="kw">def</span> <span class="fn">quick_sort</span>(arr):
+    <span class="kw">if</span> <span class="fn">len</span>(arr) &lt;= <span class="num">1</span>: <span class="kw">return</span> arr
+    pivot = arr[-<span class="num">1</span>]
+    left  = [x <span class="kw">for</span> x <span class="kw">in</span> arr[:-<span class="num">1</span>] <span class="kw">if</span> x &lt;= pivot]
+    right = [x <span class="kw">for</span> x <span class="kw">in</span> arr[:-<span class="num">1</span>] <span class="kw">if</span> x &gt;  pivot]
+    <span class="kw">return</span> <span class="fn">quick_sort</span>(left) + [pivot] + <span class="fn">quick_sort</span>(right)</pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════
+       ██████████  LINKED LIST SECTION  ██████████
+  ══════════════════════════════════════════════════ -->
+
+  <!-- ══════════════════════════════════
+       SLIDE 18 — LL: Python list vs Linked List
+       ✏ EDIT: .llp-title, .explanation-box, .pylist-note, .ll-chain-note
+  ══════════════════════════════════ -->
+  <div class="slide" id="s17">
+    <div class="slide-inner">
+      <div class="slide-tag">Linked List</div>
+      <h2 class="slide-heading">Python list vs Linked List</h2>
+
+      <div class="ll-compare-grid">
+        <!-- Python list panel -->
+        <div class="ll-compare-panel">
+          <div class="llp-title">Python list</div>
+          <div class="pylist-visual">
+            <div class="pylist-cell"><div class="pylist-box">10</div><div class="pylist-idx">[0]</div></div>
+            <div class="pylist-cell"><div class="pylist-box">20</div><div class="pylist-idx">[1]</div></div>
+            <div class="pylist-cell"><div class="pylist-box">30</div><div class="pylist-idx">[2]</div></div>
+            <div class="pylist-cell"><div class="pylist-box">40</div><div class="pylist-idx">[3]</div></div>
+          </div>
+          <div class="pylist-note">Xotirada <strong style="color:var(--c-sorted)">ketma-ket</strong> joylashgan</div>
+          <div class="pylist-note" style="margin-top:4px">arr[2] → O(1) to'g'ridan-to'g'ri</div>
+        </div>
+
+        <!-- Linked List panel -->
+        <div class="ll-compare-panel hl">
+          <div class="llp-title">Linked List</div>
+          <div class="ll-chain-visual">
+            <div class="ll-node-box head-node">
+              <div class="lln-val">10</div><div class="lln-ptr">next</div>
+            </div>
+            <div class="ll-chain-arrow">→</div>
+            <div class="ll-node-box">
+              <div class="lln-val">20</div><div class="lln-ptr">next</div>
+            </div>
+            <div class="ll-chain-arrow">→</div>
+            <div class="ll-node-box">
+              <div class="lln-val">30</div><div class="lln-ptr">next</div>
+            </div>
+            <div class="ll-chain-arrow">→</div>
+            <div class="ll-chain-null">None</div>
+          </div>
+          <div class="ll-chain-note">Xotirada <strong style="color:var(--accent)">ixtiyoriy</strong> joylashgan</div>
+          <div class="ll-chain-note" style="margin-top:4px">arr[2] → O(n) — boshidan yurish kerak</div>
+        </div>
+      </div>
+
+      <div class="explanation-box">
+        <p>Python <code>list</code> va Linked List <strong>bir xil ma'lumotni</strong> saqlaydi — lekin xotirada boshqacha joylashgan. Python list indeks bilan ishlaydi, Linked List esa <strong>pointerlar (ko'rsatgichlar)</strong> orqali.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════
+       SLIDE 18b — LL: Visual diagram (new)
+  ══════════════════════════════════ -->
+  <div class="slide" id="s17b">
+    <div class="slide-inner center">
+      <div class="slide-tag">Linked List</div>
+      <h2 class="slide-heading">Linked List qanday ko'rinadi?</h2>
+
+      <!-- Step-by-step build -->
+      <div style="display:flex;flex-direction:column;gap:22px;margin-top:16px;align-items:center;width:100%">
+
+        <!-- Step 1: single node -->
+        <div style="display:flex;align-items:center;gap:20px;flex-wrap:wrap;justify-content:center">
+          <div style="font-size:12px;color:var(--text3);font-family:var(--mono);min-width:60px;text-align:right">1 node:</div>
+          <div style="display:flex;align-items:center;gap:6px">
+            <div style="display:inline-flex;flex-direction:column;border:2px solid var(--accent);border-radius:8px;overflow:hidden;font-family:var(--mono)">
+              <div style="padding:8px 20px;background:rgba(99,102,241,0.15);color:var(--accent);font-weight:700;font-size:16px;text-align:center">10</div>
+              <div style="padding:4px 20px;border-top:1px solid var(--border);font-size:11px;color:var(--text3);text-align:center">next →</div>
+            </div>
+            <span style="font-family:var(--mono);color:var(--text3);font-size:13px">→ <span style="color:var(--c-swap)">None</span></span>
+          </div>
+          <div style="font-size:12px;color:var(--text3);font-family:var(--mono)">← Bu bitta tugun (node)</div>
+        </div>
+
+        <!-- Step 2: two nodes linked -->
+        <div style="display:flex;align-items:center;gap:20px;flex-wrap:wrap;justify-content:center">
+          <div style="font-size:12px;color:var(--text3);font-family:var(--mono);min-width:60px;text-align:right">2 node:</div>
+          <div style="display:flex;align-items:center;gap:6px">
+            <div style="display:inline-flex;flex-direction:column;border:2px solid var(--accent);border-radius:8px;overflow:hidden;font-family:var(--mono)">
+              <div style="padding:8px 20px;background:rgba(99,102,241,0.15);color:var(--accent);font-weight:700;font-size:16px;text-align:center">10</div>
+              <div style="padding:4px 20px;border-top:1px solid var(--border);font-size:11px;color:var(--accent);text-align:center">next ──┐</div>
+            </div>
+            <span style="font-size:22px;color:var(--accent)">→</span>
+            <div style="display:inline-flex;flex-direction:column;border:2px solid var(--border);border-radius:8px;overflow:hidden;font-family:var(--mono)">
+              <div style="padding:8px 20px;background:rgba(255,255,255,0.04);color:var(--text1);font-weight:700;font-size:16px;text-align:center">20</div>
+              <div style="padding:4px 20px;border-top:1px solid var(--border);font-size:11px;color:var(--text3);text-align:center">next →</div>
+            </div>
+            <span style="font-family:var(--mono);color:var(--c-swap);font-size:13px">→ None</span>
+          </div>
+        </div>
+
+        <!-- Step 3: full 4-node chain with head label -->
+        <div style="display:flex;align-items:center;gap:20px;flex-wrap:wrap;justify-content:center">
+          <div style="font-size:12px;color:var(--text3);font-family:var(--mono);min-width:60px;text-align:right">4 node:</div>
+          <div style="display:flex;align-items:center;gap:0">
+            <!-- head label -->
+            <div style="display:flex;flex-direction:column;align-items:center;margin-right:6px">
+              <span style="font-size:11px;font-family:var(--mono);color:var(--c-sorted);font-weight:700">head</span>
+              <span style="color:var(--c-sorted);font-size:18px">↓</span>
+            </div>
+            <!-- node 10 -->
+            <div style="display:inline-flex;flex-direction:column;border:2px solid var(--c-sorted);border-radius:8px;overflow:hidden;font-family:var(--mono)">
+              <div style="padding:8px 18px;background:rgba(74,222,128,0.12);color:var(--c-sorted);font-weight:700;font-size:16px;text-align:center">10</div>
+              <div style="padding:4px 18px;border-top:1px solid var(--border);font-size:11px;color:var(--text3);text-align:center">next</div>
+            </div>
+            <span style="font-size:20px;color:var(--text3);margin:0 4px">→</span>
+            <!-- node 20 -->
+            <div style="display:inline-flex;flex-direction:column;border:2px solid var(--border);border-radius:8px;overflow:hidden;font-family:var(--mono)">
+              <div style="padding:8px 18px;color:var(--text1);font-weight:700;font-size:16px;text-align:center">20</div>
+              <div style="padding:4px 18px;border-top:1px solid var(--border);font-size:11px;color:var(--text3);text-align:center">next</div>
+            </div>
+            <span style="font-size:20px;color:var(--text3);margin:0 4px">→</span>
+            <!-- node 30 -->
+            <div style="display:inline-flex;flex-direction:column;border:2px solid var(--border);border-radius:8px;overflow:hidden;font-family:var(--mono)">
+              <div style="padding:8px 18px;color:var(--text1);font-weight:700;font-size:16px;text-align:center">30</div>
+              <div style="padding:4px 18px;border-top:1px solid var(--border);font-size:11px;color:var(--text3);text-align:center">next</div>
+            </div>
+            <span style="font-size:20px;color:var(--text3);margin:0 4px">→</span>
+            <!-- node 40 -->
+            <div style="display:inline-flex;flex-direction:column;border:2px solid var(--border);border-radius:8px;overflow:hidden;font-family:var(--mono)">
+              <div style="padding:8px 18px;color:var(--text1);font-weight:700;font-size:16px;text-align:center">40</div>
+              <div style="padding:4px 18px;border-top:1px solid var(--border);font-size:11px;color:var(--text3);text-align:center">next</div>
+            </div>
+            <span style="font-size:20px;color:var(--text3);margin:0 4px">→</span>
+            <span style="font-family:var(--mono);color:var(--c-swap);font-size:14px;font-weight:700">None</span>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="explanation-box center-text" style="max-width:580px;margin-top:20px">
+        <p><strong>head</strong> — ro'yxatning boshlanish nuqtasi. Oxirgi nodening <code>next</code>i <span style="color:var(--c-swap)">None</span> — ya'ni ro'yxat tugadi.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════
+       SLIDE 19 — LL: Memory model (why different)
+       ✏ EDIT: matnlar, mem-formula ichidagi yozuvlar
+  ══════════════════════════════════ -->
+  <div class="slide" id="s18">
+    <div class="slide-inner">
+      <div class="slide-tag">Linked List</div>
+      <h2 class="slide-heading">Xotirada qanday turadi?</h2>
+
+      <!-- Python list memory -->
+      <div class="memory-section">
+        <div class="memory-section-title">Python list — xotirada ketma-ket bloklar</div>
+        <div class="mem-blocks-row">
+          <div class="mem-block"><div class="mb-box py-color">10</div><div class="mb-addr">addr 100</div></div>
+          <div class="mem-block"><div class="mb-box py-color">20</div><div class="mb-addr">addr 108</div></div>
+          <div class="mem-block"><div class="mb-box py-color">30</div><div class="mb-addr">addr 116</div></div>
+          <div class="mem-block"><div class="mb-box py-color">40</div><div class="mb-addr">addr 124</div></div>
+          <div style="margin-left:16px;margin-bottom:16px">
+            <span class="mem-formula green">arr[i] = addr 100 + i×8 → O(1) ✓</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- LL memory -->
+      <div class="memory-section">
+        <div class="memory-section-title">Linked List — xotirada ixtiyoriy joylarda</div>
+        <div class="mem-blocks-row" style="flex-wrap:wrap;gap:6px;align-items:center">
+          <div class="mem-block"><div class="mb-box ll-color">10</div><div class="mb-addr">addr 100</div></div>
+          <div class="mem-arrow">→ 560</div>
+          <div class="mem-block"><div class="mb-box ll-color">20</div><div class="mb-addr">addr 560</div></div>
+          <div class="mem-arrow">→ 244</div>
+          <div class="mem-block"><div class="mb-box ll-color">30</div><div class="mb-addr">addr 244</div></div>
+          <div class="mem-arrow">→ None</div>
+          <div style="margin-left:16px;margin-bottom:16px">
+            <span class="mem-formula red">arr[2] = 100→560→244 — 3 qadam → O(n)</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="explanation-box">
+        <p><strong>Savol:</strong> Linked List nega kerak, agar indeks bilan kirish sekinroq? — Chunki boshiga yoki o'rtasiga <strong>tez qo'shish/o'chirish</strong> kerak bo'lganda Linked List juda qulay: faqat bir pointer o'zgaradi.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════
+       SLIDE 20 — LL: Node structure + code
+       ✏ EDIT: .explanation-box matnlar
+  ══════════════════════════════════ -->
+  <div class="slide" id="s19">
+    <div class="slide-inner two-col">
+      <div class="col-left">
+        <div class="slide-tag">Linked List</div>
+        <h2 class="slide-heading small">Node nima?</h2>
+
+        <div class="explanation-box">
+          <p>Har bir <strong>Node</strong> (tugun) ikki qismdan iborat: <code>value</code> — saqlanadigan qiymat, va <code>next</code> — keyingi nodening xotiradagi manzili (pointer).</p>
+        </div>
+
+        <!-- Annotated node diagram -->
+        <div style="display:flex;flex-direction:column;gap:20px;margin-top:8px">
+          <!-- Single node -->
+          <div>
+            <div style="font-size:11px;color:var(--text3);font-family:var(--mono);margin-bottom:8px">BITTA NODE:</div>
+            <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+              <div class="ll-node-box" style="font-size:15px">
+                <div class="lln-val" style="min-width:52px;text-align:center">42</div>
+                <div class="lln-ptr" style="min-width:52px;justify-content:center">next →</div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:4px;font-size:12px;font-family:var(--mono)">
+                <span style="color:var(--c-sorted)">← value = 42</span>
+                <span style="color:var(--accent)">← next = keyingi manzil</span>
+              </div>
+            </div>
+          </div>
+          <!-- Chain of 3 -->
+          <div>
+            <div style="font-size:11px;color:var(--text3);font-family:var(--mono);margin-bottom:8px">ZANJIR (3 node):</div>
+            <div class="ll-chain-visual">
+              <div class="ll-node-box head-node"><div class="lln-val">10</div><div class="lln-ptr">next</div></div>
+              <div class="ll-chain-arrow">→</div>
+              <div class="ll-node-box"><div class="lln-val">20</div><div class="lln-ptr">next</div></div>
+              <div class="ll-chain-arrow">→</div>
+              <div class="ll-node-box"><div class="lln-val">30</div><div class="lln-ptr">next</div></div>
+              <div class="ll-chain-arrow">→</div>
+              <div class="ll-chain-null">None</div>
+            </div>
+            <div style="font-size:11px;color:var(--text3);font-family:var(--mono);margin-top:6px">head — boshlanish nuqtasi</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-right">
+        <div class="code-wrap">
+          <div class="code-header"><span>python</span><button class="copy-btn" data-target="code-node">Copy</button></div>
+          <pre id="code-node"><span class="kw">class</span> <span class="fn">Node</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="kw">self</span>, value):
+        <span class="kw">self</span>.value = value
+        <span class="kw">self</span>.next  = <span class="num">None</span>
+
+<span class="cm"># 3 ta node qo'lda yaratamiz:</span>
+a = <span class="fn">Node</span>(<span class="num">10</span>)
+b = <span class="fn">Node</span>(<span class="num">20</span>)
+c = <span class="fn">Node</span>(<span class="num">30</span>)
+
+<span class="cm"># Pointerlarni bog'laymiz:</span>
+a.next = b   <span class="cm"># 10 → 20</span>
+b.next = c   <span class="cm"># 20 → 30</span>
+             <span class="cm"># 30 → None (default)</span>
+
+<span class="cm"># Traverse qilamiz:</span>
+cur = a
+<span class="kw">while</span> cur:
+    <span class="fn">print</span>(cur.value)  <span class="cm"># 10, 20, 30</span>
+    cur = cur.next</pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════
+       SLIDE 21a — LL: Prepend
+  ══════════════════════════════════ -->
+  <div class="slide" id="s20a">
+    <div class="slide-inner two-col">
+      <div class="col-left">
+        <div class="slide-tag">Linked List · Operatsiya 1</div>
+        <h2 class="slide-heading small">Prepend — boshiga qo'shish</h2>
+        <div class="op-vis-cx" style="margin-bottom:12px">O(1) — doimiy vaqt</div>
+
+        <!-- Before -->
+        <div style="font-size:11px;color:var(--text3);font-family:var(--mono);margin-bottom:6px">OLDIN:</div>
+        <div class="ll-chain-visual" style="margin-bottom:14px">
+          <div class="ll-node-box head-node"><div class="lln-val">20</div><div class="lln-ptr">next</div></div>
+          <div class="ll-chain-arrow">→</div>
+          <div class="ll-node-box"><div class="lln-val">30</div><div class="lln-ptr">next</div></div>
+          <div class="ll-chain-arrow">→</div>
+          <div class="ll-chain-null">None</div>
+        </div>
+
+        <!-- After -->
+        <div style="font-size:11px;color:var(--c-sorted);font-family:var(--mono);margin-bottom:6px">KEYIN (10 qo'shildi):</div>
+        <div class="ll-chain-visual" style="margin-bottom:14px">
+          <div class="ll-node-box" style="border-color:var(--c-sorted)"><div class="lln-val" style="background:rgba(74,222,128,0.2);color:var(--c-sorted)">10</div><div class="lln-ptr">next</div></div>
+          <div class="ll-chain-arrow" style="color:var(--c-sorted)">→</div>
+          <div class="ll-node-box head-node"><div class="lln-val">20</div><div class="lln-ptr">next</div></div>
+          <div class="ll-chain-arrow">→</div>
+          <div class="ll-node-box"><div class="lln-val">30</div><div class="lln-ptr">next</div></div>
+          <div class="ll-chain-arrow">→</div>
+          <div class="ll-chain-null">None</div>
+        </div>
+
+        <div class="explanation-box" style="font-size:13px">
+          <p>Yangi node yaratamiz → uning <code>next</code>ini eski <code>head</code>ga → <code>head</code>ni yangi nodega. Faqat <strong>1 pointer</strong> o'zgaradi!</p>
+        </div>
+      </div>
+      <div class="col-right">
+        <div class="code-wrap">
+          <div class="code-header"><span>python</span><button class="copy-btn" data-target="code-prepend">Copy</button></div>
+          <pre id="code-prepend"><span class="kw">class</span> <span class="fn">Node</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="kw">self</span>, v):
+        <span class="kw">self</span>.value = v
+        <span class="kw">self</span>.next  = <span class="num">None</span>
+
+<span class="kw">class</span> <span class="fn">LinkedList</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="kw">self</span>):
+        <span class="kw">self</span>.head = <span class="num">None</span>
+
+    <span class="kw">def</span> <span class="fn">prepend</span>(<span class="kw">self</span>, v):  <span class="cm"># O(1)</span>
+        node = <span class="fn">Node</span>(v)
+        node.next = <span class="kw">self</span>.head  <span class="cm"># 1: yangi → eski head</span>
+        <span class="kw">self</span>.head = node       <span class="cm"># 2: head yangilandi</span>
+
+<span class="cm"># Ishlatish:</span>
+ll = <span class="fn">LinkedList</span>()
+ll.<span class="fn">prepend</span>(<span class="num">30</span>)   <span class="cm"># 30 → None</span>
+ll.<span class="fn">prepend</span>(<span class="num">20</span>)   <span class="cm"># 20 → 30 → None</span>
+ll.<span class="fn">prepend</span>(<span class="num">10</span>)   <span class="cm"># 10 → 20 → 30 → None</span></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════
+       SLIDE 21b — LL: Delete
+  ══════════════════════════════════ -->
+  <div class="slide" id="s20b">
+    <div class="slide-inner two-col">
+      <div class="col-left">
+        <div class="slide-tag">Linked List · Operatsiya 2</div>
+        <h2 class="slide-heading small">Delete — o'chirish</h2>
+        <div class="op-vis-cx" style="margin-bottom:12px">O(n) — izlash kerak</div>
+
+        <!-- Before -->
+        <div style="font-size:11px;color:var(--text3);font-family:var(--mono);margin-bottom:6px">OLDIN (20 o'chiramiz):</div>
+        <div class="ll-chain-visual" style="margin-bottom:14px">
+          <div class="ll-node-box head-node"><div class="lln-val">10</div><div class="lln-ptr">next</div></div>
+          <div class="ll-chain-arrow">→</div>
+          <div class="ll-node-box" style="border-color:var(--c-swap);opacity:0.7"><div class="lln-val" style="background:rgba(242,110,90,0.15);color:var(--c-swap)">20</div><div class="lln-ptr">next</div></div>
+          <div class="ll-chain-arrow">→</div>
+          <div class="ll-node-box"><div class="lln-val">30</div><div class="lln-ptr">next</div></div>
+          <div class="ll-chain-arrow">→</div>
+          <div class="ll-chain-null">None</div>
+        </div>
+
+        <!-- After -->
+        <div style="font-size:11px;color:var(--c-sorted);font-family:var(--mono);margin-bottom:6px">KEYIN (20 o'chirildi):</div>
+        <div class="ll-chain-visual" style="margin-bottom:14px">
+          <div class="ll-node-box head-node"><div class="lln-val">10</div><div class="lln-ptr">next</div></div>
+          <div class="ll-chain-arrow" style="color:var(--c-sorted)">→</div>
+          <div class="ll-node-box"><div class="lln-val">30</div><div class="lln-ptr">next</div></div>
+          <div class="ll-chain-arrow">→</div>
+          <div class="ll-chain-null">None</div>
+        </div>
+
+        <div class="explanation-box" style="font-size:13px">
+          <p>Oldingi nodeni topamiz (O(n)). Uning <code>next</code>ini o'chiriladigan nodening <code>next</code>iga ulаymiz. O'chiriladigan node "zanjirdan" chiqadi.</p>
+        </div>
+      </div>
+      <div class="col-right">
+        <div class="code-wrap">
+          <div class="code-header"><span>python</span><button class="copy-btn" data-target="code-delete">Copy</button></div>
+          <pre id="code-delete">    <span class="kw">def</span> <span class="fn">delete</span>(<span class="kw">self</span>, v):   <span class="cm"># O(n)</span>
+        cur = <span class="kw">self</span>.head
+
+        <span class="cm"># 1-holat: o'chiriladigan — head</span>
+        <span class="kw">if</span> cur <span class="kw">and</span> cur.value == v:
+            <span class="kw">self</span>.head = cur.next
+            <span class="kw">return</span>
+
+        <span class="cm"># 2-holat: o'rtada yoki oxirda</span>
+        <span class="kw">while</span> cur.next:
+            <span class="kw">if</span> cur.next.value == v:
+                cur.next = cur.next.next
+                <span class="kw">return</span>
+            cur = cur.next
+
+<span class="cm"># Ishlatish:</span>
+ll.<span class="fn">prepend</span>(<span class="num">30</span>); ll.<span class="fn">prepend</span>(<span class="num">20</span>); ll.<span class="fn">prepend</span>(<span class="num">10</span>)
+<span class="cm"># 10 → 20 → 30 → None</span>
+ll.<span class="fn">delete</span>(<span class="num">20</span>)
+<span class="cm"># 10 → 30 → None</span></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════
+       SLIDE 21c — LL: Traverse
+  ══════════════════════════════════ -->
+  <div class="slide" id="s20c">
+    <div class="slide-inner two-col">
+      <div class="col-left">
+        <div class="slide-tag">Linked List · Operatsiya 3</div>
+        <h2 class="slide-heading small">Traverse — yurish</h2>
+        <div class="op-vis-cx" style="margin-bottom:12px">O(n) — har node bir marta</div>
+
+        <div style="font-size:11px;color:var(--text3);font-family:var(--mono);margin-bottom:10px">cur boshdan oxirigacha yuradi:</div>
+
+        <!-- Traversal steps -->
+        <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:14px">
+          <div style="display:flex;align-items:center;gap:10px">
+            <div class="ll-node-box" style="border-color:var(--accent)"><div class="lln-val" style="background:var(--accent);color:var(--bg)">10</div><div class="lln-ptr">next</div></div>
+            <span style="font-size:12px;color:var(--accent);font-family:var(--mono)">← cur &nbsp; print(cur.value) → <strong>10</strong></span>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px">
+            <div class="ll-node-box" style="border-color:var(--accent)"><div class="lln-val" style="background:var(--accent);color:var(--bg)">20</div><div class="lln-ptr">next</div></div>
+            <span style="font-size:12px;color:var(--accent);font-family:var(--mono)">← cur &nbsp; print(cur.value) → <strong>20</strong></span>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px">
+            <div class="ll-node-box" style="border-color:var(--accent)"><div class="lln-val" style="background:var(--accent);color:var(--bg)">30</div><div class="lln-ptr">next</div></div>
+            <span style="font-size:12px;color:var(--accent);font-family:var(--mono)">← cur &nbsp; print(cur.value) → <strong>30</strong></span>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px">
+            <span style="font-family:var(--mono);color:var(--c-swap);font-size:13px">None</span>
+            <span style="font-size:12px;color:var(--text3);font-family:var(--mono)">← cur = None → while cur: to'xtaydi ✓</span>
+          </div>
+        </div>
+
+        <div class="explanation-box" style="font-size:13px">
+          <p><code>while cur:</code> sharti <code>None</code>ga yetganda <strong>False</strong> bo'ladi va loop to'xtaydi.</p>
+        </div>
+      </div>
+      <div class="col-right">
+        <div class="code-wrap">
+          <div class="code-header"><span>python</span><button class="copy-btn" data-target="code-traverse">Copy</button></div>
+          <pre id="code-traverse">    <span class="kw">def</span> <span class="fn">print_all</span>(<span class="kw">self</span>):   <span class="cm"># O(n)</span>
+        cur = <span class="kw">self</span>.head
+        <span class="kw">while</span> cur:             <span class="cm"># None → to'xtaydi</span>
+            <span class="fn">print</span>(cur.value, end=<span class="str">" → "</span>)
+            cur = cur.next     <span class="cm"># keyingi nodega</span>
+        <span class="fn">print</span>(<span class="str">"None"</span>)
+
+    <span class="kw">def</span> <span class="fn">length</span>(<span class="kw">self</span>):       <span class="cm"># O(n)</span>
+        count = <span class="num">0</span>
+        cur = <span class="kw">self</span>.head
+        <span class="kw">while</span> cur:
+            count += <span class="num">1</span>
+            cur = cur.next
+        <span class="kw">return</span> count
+
+<span class="cm"># Ishlatish:</span>
+ll.<span class="fn">print_all</span>()   <span class="cm"># 10 → 20 → 30 → None</span>
+<span class="fn">print</span>(ll.<span class="fn">length</span>())  <span class="cm"># 3</span></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════
+       SLIDE 22 — LL: Full implementation
+  ══════════════════════════════════ -->
+  <div class="slide" id="s21">
+    <div class="slide-inner center">
+      <div class="slide-tag">Linked List</div>
+      <h2 class="slide-heading">Full Implementation</h2>
+      <div class="code-wrap wide" style="max-width:680px;margin:0 auto">
+        <div class="code-header"><span>python</span><button class="copy-btn" data-target="code-ll">Copy</button></div>
+        <pre id="code-ll" style="font-size:12.5px;line-height:1.6"><span class="kw">class</span> <span class="fn">Node</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="kw">self</span>, v):
+        <span class="kw">self</span>.value = v
+        <span class="kw">self</span>.next  = <span class="num">None</span>
+
+<span class="kw">class</span> <span class="fn">LinkedList</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="kw">self</span>):   <span class="kw">self</span>.head = <span class="num">None</span>
+
+    <span class="kw">def</span> <span class="fn">prepend</span>(<span class="kw">self</span>, v):        <span class="cm"># O(1)</span>
+        node = <span class="fn">Node</span>(v); node.next = <span class="kw">self</span>.head; <span class="kw">self</span>.head = node
+
+    <span class="kw">def</span> <span class="fn">delete</span>(<span class="kw">self</span>, v):         <span class="cm"># O(n)</span>
+        cur = <span class="kw">self</span>.head
+        <span class="kw">if</span> cur <span class="kw">and</span> cur.value == v: <span class="kw">self</span>.head = cur.next; <span class="kw">return</span>
+        <span class="kw">while</span> cur.next:
+            <span class="kw">if</span> cur.next.value == v: cur.next = cur.next.next; <span class="kw">return</span>
+            cur = cur.next
+
+    <span class="kw">def</span> <span class="fn">print_all</span>(<span class="kw">self</span>):        <span class="cm"># O(n)</span>
+        cur = <span class="kw">self</span>.head
+        <span class="kw">while</span> cur: <span class="fn">print</span>(cur.value, end=<span class="str">" → "</span>); cur = cur.next
+        <span class="fn">print</span>(<span class="str">"None"</span>)
+
+ll = <span class="fn">LinkedList</span>()
+ll.<span class="fn">prepend</span>(<span class="num">30</span>); ll.<span class="fn">prepend</span>(<span class="num">20</span>); ll.<span class="fn">prepend</span>(<span class="num">10</span>)
+ll.<span class="fn">print_all</span>()   <span class="cm"># 10 → 20 → 30 → None</span>
+ll.<span class="fn">delete</span>(<span class="num">20</span>)
+ll.<span class="fn">print_all</span>()   <span class="cm"># 10 → 30 → None</span></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════
+       SLIDE 23 — LL: Practice problems
+  ══════════════════════════════════ -->
+  <div class="slide" id="s21b">
+    <div class="slide-inner">
+      <div class="slide-tag">Mashq</div>
+      <h2 class="slide-heading">Practice Problems</h2>
+      <div class="practice-list">
+
+        <div class="practice-item easy">
+          <div class="pr-badge">Easy</div>
+          <div class="pr-content">
+            <div class="pr-title">1. Ro'yxat yaratish</div>
+            <div class="pr-desc">3 ta element — 5, 10, 15 — dan iborat Linked List yarating va <code>print_all()</code> bilan chiqaring. Natija: <code>5 → 10 → 15 → None</code></div>
+            <div class="pr-hint">Yordam: <code>ll.prepend(15); ll.prepend(10); ll.prepend(5)</code></div>
+          </div>
+        </div>
+
+        <div class="practice-item easy">
+          <div class="pr-badge">Easy</div>
+          <div class="pr-content">
+            <div class="pr-title">2. Prepend bilan to'ldirish</div>
+            <div class="pr-desc">Bo'sh Linked List yarating. <code>prepend()</code> yordamida 1 dan 5 gacha sonlarni qo'shing. Qaysi tartibda chiqadi?</div>
+            <div class="pr-hint">Yordam: har bir qo'shish boshiga qo'yadi — natija teskari tartibda bo'ladi.</div>
+          </div>
+        </div>
+
+        <div class="practice-item easy">
+          <div class="pr-badge">Easy</div>
+          <div class="pr-content">
+            <div class="pr-title">3. Birinchi elementni o'chirish</div>
+            <div class="pr-desc">10 → 20 → 30 ro'yxatidan birinchi elementni (<code>10</code>) o'chiring. <code>print_all()</code> bilan tekshiring.</div>
+            <div class="pr-hint">Yordam: <code>ll.delete(10)</code> — head holati ham hisoblanadi.</div>
+          </div>
+        </div>
+
+        <div class="practice-item easy">
+          <div class="pr-badge">Easy</div>
+          <div class="pr-content">
+            <div class="pr-title">4. O'rtadan o'chirish</div>
+            <div class="pr-desc">5 → 10 → 15 → 20 ro'yxatidan <code>10</code> va <code>15</code> ni o'chiring. Qanday natija qoladi?</div>
+            <div class="pr-hint">Yordam: <code>ll.delete(10)</code> keyin <code>ll.delete(15)</code>.</div>
+          </div>
+        </div>
+
+        <div class="practice-item easy">
+          <div class="pr-badge">Easy</div>
+          <div class="pr-content">
+            <div class="pr-title">5. Elementlar sonini hisoblash</div>
+            <div class="pr-desc">4 ta element qo'shib, <code>length()</code> metodini yozing. U <code>while</code> loop va hisoblagich ishlatsin.</div>
+            <div class="pr-hint">Yordam: <code>count = 0; while cur: count += 1; cur = cur.next; return count</code></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+
+
+<div class="nav-bar">
+  <button class="nav-btn" id="btnPrev" disabled>&#8592;</button>
+  <button class="nav-btn" id="btnNext">&#8594;</button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
